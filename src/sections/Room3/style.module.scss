@@ -1,113 +1,143 @@
 @use '../../styles/vars.scss' as vars;
 
-.title {
-  color: var(--White, #fff);
-  font-family: var(--font-jaini-purva);
-
-  @media screen and (max-width: vars.$breakpoint-md) {
-    font-size: 2rem !important;
-  }
-}
-
 .container {
   width: 100%;
-  max-width: 1400px;
-  height: 50rem;
-  position: relative;
-  flex-shrink: 0;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  @media screen and (max-width: vars.$breakpoint-lg) {
-    height: 62.5rem;
-  }
-}
-
-.trapezoidOuter {
-  top: 0%;
-  width: 88%;
-  height: 100%;
-  background: #22272d;
-  position: absolute;
-  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
-
-  @media screen and (max-width: vars.$breakpoint-md) {
-    width: 100%;
-  }
-}
-
-.trapezoidInner {
-  position: absolute;
-  inset: 20px;
-  background: radial-gradient(circle 700px at 85% 90%, #5c677bbb, #40454b);
-  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
-  z-index: 1;
-
-  @media screen and (max-width: vars.$breakpoint-xl) {
-    background: radial-gradient(circle 600px at 90% 90%, #5c677bbb, #40454b);
-  }
-
-  @media screen and (max-width: vars.$breakpoint-lg) {
-    background: radial-gradient(circle 500px at 90% 90%, #5c677bbb, #40454b);
-  }
-
-  @media screen and (max-width: vars.$breakpoint-md) {
-    background: radial-gradient(circle 400px at 85% 90%, #5c677bbb, #40454b);
-  }
-}
-
-.gradient {
-  inset: 20px;
-  clip-path: polygon(10% 0, 90% 0, 90% 100%, 10% 100%);
-  position: absolute;
-
-  background: #696f78;
-  z-index: 0;
-}
-
-.crack {
-  top: 0%;
-  left: 70%;
-  width: 65px;
-  height: 298px;
-  position: absolute;
-}
-
-.decor {
-  position: absolute;
-  bottom: 0;
-  left: 65%;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: 50%;
-
-  @media screen and (max-width: vars.$breakpoint-lg) {
-    width: 60%;
-    left: 60%;
-  }
-
-  @media screen and (max-width: vars.$breakpoint-md) {
-    bottom: 2%;
-    left: 50%;
-    width: 88%;
-    transform: translateX(-55%);
-  }
-}
-
-.faqContent {
+  padding: 0;
   display: flex;
   flex-direction: column;
-  z-index: 3;
-  align-items: flex-start;
-  position: absolute;
-  top: 5rem;
-  left: 15%;
-  gap: 1rem;
-  width: 65%;
+  align-items: center;
+  gap: 2rem;
+}
 
-  @media screen and (max-width: vars.$breakpoint-md) {
-    top: 2rem;
-    left: 20%;
+.title {
+  font-family: var(--font-londrina-solid);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  color: #fff;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    font-size: 2.5rem;
+  }
+}
+
+.cardGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4rem;
+  column-gap: 2rem;
+  max-width: 1100px;
+  width: 100%;
+  padding: 1rem;
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    flex-direction: column;
+    align-items: center;
+    row-gap: 3.5rem;
+  }
+}
+
+.cardWrapper {
+  width: 320px;
+  aspect-ratio: 3 / 4;
+  perspective: 1000px;
+  cursor: pointer;
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    width: 240px;
+    pointer-events: none;
+  }
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+  transform: rotate(var(--rotation));
+
+  .cardWrapper:hover & {
+    transform: rotate(var(--rotation)) rotateY(180deg);
+  }
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    .cardWrapper:nth-child(3) & {
+      transform: rotate(calc(var(--rotation) * -1));
+    }
+
+    .mobileFlipped & {
+      transform: rotate(var(--rotation)) rotateY(180deg);
+    }
+
+    .mobileFlipped:nth-child(3) & {
+      transform: rotate(calc(var(--rotation) * -1)) rotateY(180deg);
+    }
+  }
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.cardFront {
+  transform: translateZ(1px);
+}
+
+.cardBack {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.cardAnswer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  z-index: 1;
+  text-align: left;
+
+  p {
+    color: #fff;
+    font-family: var(--font-londrina-solid);
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin: 0;
+
+    @media screen and (max-width: vars.$breakpoint-sm) {
+      font-size: 0.9rem;
+    }
+  }
+
+  a {
+    color: vars.$blue;
+  }
+}
+
+.cardAnswerTitle {
+  font-family: var(--font-londrina-solid);
+  font-weight: 400;
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  text-align: center;
+
+  @media screen and (max-width: vars.$breakpoint-sm) {
+    font-size: 1.2rem;
   }
 }

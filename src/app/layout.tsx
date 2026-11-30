@@ -9,7 +9,7 @@ import { Analytics } from '@vercel/analytics/next';
 const dmSans = DM_Sans({ subsets: ['latin'] });
 
 const londrinaSolid = Londrina_Solid({
-  weight: ['400', '900'],
+  weight: ['300', '400', '900'],
   subsets: ['latin'],
   variable: '--font-londrina-solid',
   display: 'swap',

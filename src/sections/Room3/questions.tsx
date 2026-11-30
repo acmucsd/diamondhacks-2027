@@ -21,7 +21,8 @@ export const QUESTIONS: Question[] = [
     question: 'Who can I reach out to for questions and concerns?',
     answer: (
       <>
-        Please reach out to <Link href="mailto:hackathon@acmucsd.org">hackathon@acmucsd.org</Link>{' '}
+        Please reach out to{' '}
+        <a href="mailto:hackathon@acmucsd.org">hackathon@acmucsd.org</a>{' '}
         with any questions or concerns about DiamondHacks!
       </>
     ),
