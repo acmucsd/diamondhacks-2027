@@ -12,7 +12,7 @@ $imageWidth: 400px;
     width: 100%;
     height: 270px;
     gap: 1.25rem;
-    animation: slide 60s linear infinite;
+    will-change: transform;
 
     .image {
       position: relative;
@@ -26,10 +26,6 @@ $imageWidth: 400px;
         border-radius: inherit;
       }
     }
-  }
-
-  &:hover .carousel {
-    animation-play-state: paused;
   }
 
   &::before {
@@ -47,14 +43,5 @@ $imageWidth: 400px;
       #696f78 100%
     );
     z-index: 1;
-  }
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-#{$imageWidth} * 4 - 1.25rem * 4));
   }
 }
