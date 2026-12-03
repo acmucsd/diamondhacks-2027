@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './style.module.scss';
 import Typography from '../Typography';
-import Image from 'next/image';
 import Link from 'next/link';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { SwipeableDrawer } from '@mui/material';
 import MLHBanner from '../MLHBanner';
-import { ArrowDropDown } from '@mui/icons-material';
-import DiamondHacksLogo from '@/public/assets/general-logo-community.png';
+import { ArrowDropDown, ExpandLess, ExpandMore } from '@mui/icons-material';
+import DiamondHacksLogo from '../../../public/assets/hackathon_logo.svg';
 
 interface LinkMetadata {
   name: string;
@@ -20,12 +19,13 @@ interface LinkMetadata {
 const links: LinkMetadata[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/#about' },
-  { name: 'Impact', href: '/#impact' },
+  { name: 'Projects', href: '/#projects' },
   { name: 'FAQ', href: '/#faq' },
   { name: 'Sponsors', href: '/#sponsors' },
 ];
 
 const yearLinks: LinkMetadata[] = [
+  { name: '2026', href: 'https://2026.diamondhacks.acmucsd.com' },
   { name: '2025', href: 'https://2025.diamondhacks.acmucsd.com' },
   { name: '2024', href: 'https://2024.diamondhacks.acmucsd.com' },
 ];
@@ -38,7 +38,10 @@ export default function Navbar() {
   const [visible, setVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastUpdate = useRef(0);
+  const navbarRef = useRef<HTMLDivElement>(null);
+  const [navbarHeight, setNavbarHeight] = useState(0);
   const [yearMenuOpen, setYearMenuOpen] = useState(false);
+  const [mobileYearMenuOpen, setMobileYearMenuOpen] = useState(false);
 
   const onLinkClick = (link: LinkMetadata) => {
     lastUpdate.current = Date.now();
@@ -74,6 +77,28 @@ export default function Navbar() {
   }, [prevScrollPos]);
 
   useEffect(() => {
+    // Close archive dropdown when scrolling down
+    let lastScrollY = window.scrollY;
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY) {
+        setYearMenuOpen(false);
+      }
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    // Measure navbar so the mobile menu starts exactly at its bottom edge
+    if (mobileMenuOpen && navbarRef.current) {
+      setNavbarHeight(navbarRef.current.offsetHeight);
+    }
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     // Close mobile menu when screen gets larger than mobile breakpoint
     const handleResize = () => {
       if (window.innerWidth > MOBILE_BREAKPOINT) {
@@ -87,14 +112,25 @@ export default function Navbar() {
 
   return (
     <>
-      <div className={`${styles.container} ${visible ? styles.visible : styles.hidden}`}>
-        <div className={styles.logo}>
-          <Image src="/assets/general-logo-community.png" alt="ACM Logo" width={48} height={48} />
-          <Typography variant="body/large" className={styles.logoText}>
-            <b>diamond</b>
-            <br />
-            hacks 4.0
-          </Typography>
+      <div
+        ref={navbarRef}
+        className={`${styles.container} ${visible ? styles.visible : styles.hidden} ${
+          mobileMenuOpen ? styles.menuOpen : ''
+        }`}
+      >
+        <div className={styles.logoWrapper}>
+          <DiamondHacksLogo
+            viewBox="0 0 112 110" // prevent clipping
+            width={80}
+            height={80}
+            aria-label="Diamond Hacks logo" />
+          <div className={styles.logo}>
+            <Typography variant="body/large" className={styles.logoText}>
+              <b className={styles.diamond}>DIAMOND</b>
+              <br />
+              <span className={styles.hacks}>hacks 5.0</span>
+            </Typography>
+          </div>
         </div>
         <Typography variant="body/large" className={styles.desktopLinks}>
           {links.map(link => (
@@ -157,7 +193,7 @@ export default function Navbar() {
         onClose={() => setMobileMenuOpen(false)}
         onOpen={() => setMobileMenuOpen(true)}
       >
-        <div className={styles.mobileMenu}>
+        <div className={styles.mobileMenu} style={{ paddingTop: navbarHeight }}>
           {links.map(link => (
             <Link
               href={link.href}
@@ -168,11 +204,25 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          {yearLinks.map(link => (
-            <Link href={link.href} className={styles.link} key={link.name} target="_blank">
-              {link.name}
-            </Link>
-          ))}
+          <button
+            className={`${styles.link} ${styles.mobileYearToggle}`}
+            onClick={() => setMobileYearMenuOpen(o => !o)}
+            aria-expanded={mobileYearMenuOpen}
+          >
+            Archive
+            {mobileYearMenuOpen ? <ExpandLess /> : <ExpandMore />}
+          </button>
+          {mobileYearMenuOpen &&
+            yearLinks.map(link => (
+              <Link
+                href={link.href}
+                className={`${styles.link} ${styles.mobileYearItem}`}
+                key={link.name}
+                target="_blank"
+              >
+                {link.name}
+              </Link>
+            ))}
         </div>
       </SwipeableDrawer>
     </>

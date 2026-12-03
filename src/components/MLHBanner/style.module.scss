@@ -9,8 +9,8 @@
   padding: 10px; /* Optional spacing around the image */
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
-    left: 0;
-    right: auto;
+    // sit just left of the hamburger icon (mobile side padding + 32px icon + small gap)
+    right: calc(#{vars.$side-padding-mobile} + 32px + 0.25rem);
     width: 125px !important;
     height: 125px !important;
   }
