@@ -1,38 +1,37 @@
 @use '../../styles/vars.scss' as vars;
+@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Akshar:wght@300..700&display=swap');
 
 .container {
+  font-family: "Londrina Solid";
   display: flex;
   flex-direction: row;
   flex-shrink: 0;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  padding: 2rem vars.$side-padding;
-  background-color: #111c328c;
+  // right padding leaves room for the fixed MLH trust badge (150px + 10px padding each side)
+  padding: 0.5rem calc(170px + 1.5rem) 0.5rem 0.5rem;
+  background-color: #ffffff;
+  color: #000000;
   transition: transform 0.15s ease-in-out;
   z-index: 2000;
   gap: 3rem;
   border-bottom: 2px solid transparent;
-  border-image: linear-gradient(
-    90deg,
-    #e981a0 0%,
-    #ff6f6f 16.15%,
-    #f9a857 34.9%,
-    #51c0c0 56.77%,
-    #62b0ff 74.48%,
-    #816dff 100%
-  );
-  border-image-slice: 1;
-  backdrop-filter: blur(50px);
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
-    padding: 1rem vars.$side-padding-mobile;
+    padding: 0.5rem vars.$side-padding-mobile;
     width: auto;
     gap: 0rem;
   }
+}
+
+// small drop shadow separating the navbar from the open mobile menu
+.menuOpen {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
 .visible {
@@ -43,29 +42,69 @@
   transform: translateY(-100%);
 }
 
-.logo {
+.logoWrapper {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
-    display: none;
-    color: vars.$white;
-    align-self: flex-start;
+    // shrink the diamond icon so the logo, MLH badge, and hamburger fit on small screens
+    svg {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.5rem 0.8rem 0.1rem 0.1rem;
+  color: vars.$white;
+  background-color: #D1001F;
+  font-family: "Akshar";
+
+  .diamond {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .hacks {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.25rem;
+  }
+
+  @media screen and (max-width: vars.$breakpoint-navbar) {
+    // smaller text logo on mobile for a thinner navbar
+    padding: 0.3rem 0.6rem 0.05rem 0.05rem;
+
+    .diamond {
+      font-size: 1.25rem;
+      line-height: 1rem;
+    }
+    .hacks {
+      font-size: 0.8rem;
+      line-height: 1rem;
+    }
   }
 }
 
 .logoText {
-  font-weight: 200 !important;
-  line-height: 1.375rem !important;
+  font-weight: 400 !important;
+  line-height: 0.25rem !important;
+  padding: 0.3rem 0.3rem 0.3rem 0.3rem;
+  text-align: left;
 }
 
 .desktopLinks {
   display: flex;
   flex-direction: row;
-  gap: 3rem;
-  margin-right: auto;
+  gap: 4rem;
+  margin-left: auto;
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
     display: none;
@@ -74,10 +113,10 @@
 
 .link {
   text-decoration: none;
-  color: vars.$white;
+  color: vars.$black;
+  font-size: 1.75rem;
 
   @media screen and (max-width: vars.$breakpoint-navbar) {
-    background-color: vars.$black;
     text-align: center;
   }
 }
@@ -85,8 +124,8 @@
 .mobileIcons {
   display: none;
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   overflow: hidden;
   margin-left: auto;
 
@@ -97,6 +136,11 @@
     opacity: 1;
     transition: opacity 0.3s ease-in-out;
     cursor: pointer;
+
+    svg {
+      width: 32px;
+      height: 32px;
+    }
 
     &.hidden {
       opacity: 0;
@@ -110,25 +154,54 @@
 }
 
 .mobileMenu {
-  padding: 1.5rem vars.$side-padding-mobile;
+  padding: 0; // no side padding so the divider lines span the full width; top padding is set inline to the navbar height
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 1.5rem;
-  background-color: vars.$black;
-  padding-top: 6rem;
+  background-color: vars.$white;
+  font-family: "Londrina Solid"; // match the desktop navbar (the drawer renders outside .container)
+
+  .link {
+    padding: 0.75rem 0;
+    font-family: inherit;
+
+    // blue divider between options
+    & + .link {
+      border-top: 1px solid #86B3E7;
+    }
+  }
+
+  .mobileYearToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    cursor: pointer;
+    font-weight: 400;
+  }
+
+  .mobileYearItem {
+    color: #757575;
+    font-weight: 300;
+  }
 }
 
 .yearDropdown {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  font-size: 1.75rem;
 
   .yearToggle {
     font: inherit;
     background: transparent;
-    color: vars.$white;
+    color: vars.$black;
     display: flex;
     cursor: pointer;
     outline: none;
@@ -143,11 +216,13 @@
     flex-direction: column;
     align-items: center;
     font: inherit;
-    background-color: vars.$card-bg;
+    background-color: vars.$white;
     border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-weight: 300;
 
     .yearItem {
-      color: vars.$white;
+      color: vars.$black;
       text-decoration: none;
       transition: background-color 0.2s;
       text-align: center;
