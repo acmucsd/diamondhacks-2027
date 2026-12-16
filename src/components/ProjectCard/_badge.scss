@@ -1,0 +1,27 @@
+@use 'sass:math';
+
+// 1st place placement badge w/ cut corner
+@mixin cut-corner-badge($border, $cut, $padding, $fill, $stroke: #000000) {
+  isolation: isolate;
+  padding: calc(#{nth($padding, 1)} + #{$border}) calc(#{nth($padding, -1)} + #{$border});
+  background-color: $stroke;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, 0 100%);
+
+  &::before {
+    // 45-45-90 special triangle rules
+    $inner-cut: calc(#{$cut} - #{$border} * #{2 - math.sqrt(2)});
+
+    content: '';
+    position: absolute;
+    inset: $border;
+    z-index: -1;
+    background-color: $fill;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - #{$inner-cut}),
+      calc(100% - #{$inner-cut}) 100%,
+      0 100%
+    );
+  }
+}

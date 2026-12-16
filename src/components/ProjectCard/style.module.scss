@@ -1,0 +1,88 @@
+@use '../../styles/vars.scss' as vars;
+@use './badge';
+@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&display=swap');
+
+// all sizes are in em, helps for card scaling
+.card {
+  display: block;
+  margin: 0;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  position: relative;
+  width: 18.9em;
+  padding: 1.95em 1.9em 1.2em;
+  box-sizing: border-box;
+  border-radius: 1.2em;
+  background-color: #b9b9d6;
+  color: #000000;
+  transition: transform 0.25s ease;
+
+  // lift and grow slightly
+  &:hover {
+    z-index: 1;
+    transform: translateY(-1em) scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 0.3em solid vars.$yellow;
+    outline-offset: 0.2em;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -0.1em;
+  right: -0.3em;
+  z-index: 1;
+  transform: rotate(12deg);
+  @include badge.cut-corner-badge(
+    $border: 0.25em,
+    $cut: 0.6em,
+    $padding: 0.25em 0.7em,
+    $fill: vars.$yellow
+  );
+  font-family: 'Londrina Solid', sans-serif;
+  font-size: 1.7em;
+  white-space: nowrap;
+}
+
+.imageWrapper {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 15;
+  border-radius: 0.6em;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.info {
+  display: block;
+  margin-top: 1.5em;
+
+  > span {
+    display: block;
+  }
+}
+
+.title,
+.trackName {
+  font-family: 'Londrina Solid', sans-serif;
+  font-size: 1.8em;
+  line-height: 1.15;
+}
+
+.title {
+  text-transform: uppercase;
+}
+
+.members {
+  font-size: 1.75em;
+  line-height: 1.2;
+}

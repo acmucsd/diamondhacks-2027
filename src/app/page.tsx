@@ -5,6 +5,7 @@ import Chatbot from '@/sections/Chatbot';
 import Room3 from '@/sections/Room3';
 import styles from './page.module.scss';
 import Sponsors from '@/sections/Sponsors';
+import PastProjects from '@/sections/PastProjects';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <main className={styles.main}>
         <Hero />
         <Room1 />
+        <PastProjects />
         <Room2 />
         <Chatbot />
         <Room3 />
