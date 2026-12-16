@@ -1,0 +1,332 @@
+@use '../../styles/vars.scss' as vars;
+
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.vendingMachine {
+  --side-padding: 4rem;
+
+  @media screen and (max-width: 600px) {
+    --side-padding: 2rem;
+  }
+
+  @media screen and (max-width: 400px) {
+    --side-padding: 1rem;
+  }
+
+  position: relative;
+  display: flex;
+  height: 70rem;
+  zoom: min(1, calc((100vw - var(--side-padding)) / 45.2rem));
+}
+
+.machineAsset {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 100%;
+}
+
+.header {
+  position: absolute;
+  top: 1.5rem;
+  left: 0.5rem;
+  margin: 0;
+  padding: 0;
+  color: vars.$white;
+  font-family: var(--font-inter);
+  font-size: 5.4rem;
+  font-weight: 900;
+  text-shadow:
+    0 0 0.8rem #ffb764,
+    0.05rem 0.05rem 0 #f0ac4c,
+    0.06rem 0.1rem 0.2rem rgba(0, 0, 0, 0.7),
+    0.1rem 0.1rem 0 #f0ac4c,
+    0.11rem 0.15rem 0.2rem rgba(0, 0, 0, 0.7),
+    0.15rem 0.15rem 0 #f0ac4c,
+    0.16rem 0.2rem 0.2rem rgba(0, 0, 0, 0.7),
+    0.2rem 0.2rem 0 #f0ac4c,
+    0.21rem 0.25rem 0.2rem rgba(0, 0, 0, 0.7),
+    0.25rem 0.25rem 0 #f0ac4c,
+    0.26rem 0.3rem 0.2rem rgba(0, 0, 0, 0.7);
+  text-transform: uppercase;
+  letter-spacing: -0.2rem;
+}
+
+.blindBoxContainer {
+  position: absolute;
+  top: 12.15rem;
+  left: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  .blindBoxHeader {
+    margin: 0;
+    color: #989db6;
+    font-size: 3rem;
+    text-transform: uppercase;
+  }
+
+  .blindBoxes {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.blindBox {
+  position: relative;
+  isolation: isolate;
+  width: 7.5rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: vars.$white;
+  cursor: pointer;
+
+  svg {
+    display: block;
+  }
+
+  &::before {
+    position: absolute;
+    inset: 8% -18%;
+    z-index: -1;
+    background: var(--highlight-color);
+    content: '';
+    opacity: 0;
+    filter: blur(1.75rem);
+    transition: opacity 180ms ease;
+  }
+
+  &[data-box='projects'] {
+    --highlight-color: #69b4e8;
+  }
+
+  &[data-box='attendees'] {
+    --highlight-color: #99ee92;
+  }
+
+  &[data-box='prizes'] {
+    --highlight-color: #f8a6d2;
+  }
+
+  &[data-active='true'] {
+    &::before {
+      opacity: 0.9;
+    }
+  }
+}
+
+.boxName,
+.boxLabel {
+  position: absolute;
+  left: -0.4rem;
+  width: 100%;
+  color: vars.$white;
+  font-weight: 400;
+  -webkit-text-stroke: 1px vars.$black;
+  text-align: center;
+  pointer-events: none;
+}
+
+.boxName {
+  top: 0.2rem;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}
+
+.boxLabel {
+  bottom: 0.3rem;
+  font-size: 1.8rem;
+  text-transform: lowercase;
+}
+
+.statsContainer {
+  position: absolute;
+  top: 13rem;
+  left: 30rem;
+  color: vars.$black;
+}
+
+.stat {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 400;
+
+  &[data-box='projects'] {
+    color: #1179c0;
+  }
+
+  &[data-box='attendees'] {
+    color: #6ac55c;
+  }
+
+  &[data-box='prizes'] {
+    color: #e751a6;
+  }
+}
+
+.statUnit {
+  margin: 0;
+  margin-top: 0.3rem;
+}
+
+.photoRack {
+  --rack-gap: 0.5rem;
+  --drop-distance: 53rem;
+
+  position: absolute;
+  top: 31rem;
+  left: 2.5rem;
+  z-index: 2;
+  display: grid;
+  width: 38.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--rack-gap);
+}
+
+.photoGroup {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  isolation: isolate;
+
+  &:focus-visible {
+    outline: 0.2rem solid #fff383;
+    outline-offset: 0.4rem;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &[data-dispensing='true'] {
+    animation: dispense 2s linear forwards;
+    pointer-events: none;
+  }
+}
+
+.photoFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border: 0.3rem solid vars.$white;
+  border-radius: 0.25rem;
+  background: #222;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.photoLayer {
+  transition:
+    transform 450ms ease 650ms,
+    filter 450ms ease 650ms;
+
+  &[data-layer='1'] {
+    z-index: 2;
+    transform: translate(0.8rem, 0.3rem) scale(0.94);
+    filter: brightness(0.6);
+  }
+
+  &[data-layer='2'] {
+    z-index: 1;
+    transform: translate(1.6rem, 0.6rem) scale(0.88);
+    filter: brightness(0.4);
+  }
+
+  &[data-layer='3'] {
+    z-index: 0;
+    transform: translate(1.6rem, 0.6rem) scale(0.88);
+    filter: brightness(0.4);
+  }
+
+  &[data-advancing='true'] {
+    &[data-layer='1'] {
+      transform: translate(0, 0) scale(1);
+      filter: brightness(1);
+    }
+
+    &[data-layer='2'] {
+      transform: translate(0.8rem, 0.3rem) scale(0.94);
+      filter: brightness(0.6);
+    }
+  }
+}
+
+@keyframes dispense {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  37% {
+    transform: translate(-0.6rem, 0.6rem) rotate(0deg);
+    animation-timing-function: linear;
+  }
+
+  46% {
+    transform: translate(-0.6rem, 0.6rem) rotate(0deg);
+    animation-timing-function: ease-in;
+  }
+
+  49% {
+    transform: translate(-0.6rem, 0.6rem) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  88% {
+    transform: translate(-0.6rem, var(--drop-distance)) rotate(-175deg);
+    animation-timing-function: linear;
+  }
+
+  91% {
+    transform: translate(-0.6rem, var(--drop-distance)) rotate(-180deg);
+  }
+
+  100% {
+    transform: translate(-0.6rem, var(--drop-distance)) rotate(-180deg);
+  }
+}
+
+.teaserText {
+  position: absolute;
+  left: 6rem;
+  top: 51rem;
+  margin: 0;
+  padding: 0;
+  color: #989db6;
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    &[data-dispensing='true'] {
+      animation-duration: 0.01ms;
+    }
+  }
+
+  .photoLayer {
+    transition-duration: 0.01ms;
+    transition-delay: 0.01ms;
+  }
+}

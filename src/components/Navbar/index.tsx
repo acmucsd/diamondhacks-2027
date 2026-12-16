@@ -22,6 +22,7 @@ const links: LinkMetadata[] = [
   { name: 'About', href: '/#about' },
   { name: 'Impact', href: '/#impact' },
   { name: 'FAQ', href: '/#faq' },
+  { name: 'Team', href: '/#team' },
   { name: 'Sponsors', href: '/#sponsors' },
 ];
 
