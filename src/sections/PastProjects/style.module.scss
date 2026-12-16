@@ -1,5 +1,4 @@
 @use '../../styles/vars.scss' as vars;
-@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&display=swap');
 
 // metal gradient
 $metal: linear-gradient(90deg, #b8bbd3 0%, #8085a1 78.4%, #aaacbe 96.6%);
@@ -70,7 +69,7 @@ $mobile: 600px;
 .heading {
   margin: 0;
   text-align: center;
-  font-family: 'Londrina Solid', sans-serif;
+  font-family: var(--font-londrina), sans-serif;
   font-weight: 900;
   font-size: 6.8em;
   line-height: 1;

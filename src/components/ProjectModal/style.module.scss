@@ -1,6 +1,5 @@
 @use '../../styles/vars.scss' as vars;
 @use '../ProjectCard/badge';
-@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&display=swap');
 
 // sizes in em for easier scaling
 .dialog {
@@ -131,7 +130,7 @@
     $padding: 0.25em 0.7em,
     $fill: vars.$yellow
   );
-  font-family: 'Londrina Solid', sans-serif;
+  font-family: var(--font-londrina), sans-serif;
   font-size: 1.9em;
   white-space: nowrap;
 
@@ -166,7 +165,7 @@
 
 .title {
   margin: 0;
-  font-family: 'Londrina Solid', sans-serif;
+  font-family: var(--font-londrina), sans-serif;
   font-weight: 900;
   font-size: 3.8em;
   line-height: 1;
