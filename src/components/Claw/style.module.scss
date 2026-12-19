@@ -1,0 +1,17 @@
+.claw {
+  position: absolute;
+  left: 0;
+  // resting spot; once the cursor moves, Claw/index.tsx sets the transform inline
+  transform: translateX(var(--claw-rest, 0px));
+  // pivot at the top of the rod (its center is 49.4% across claw.svg), so swaying never
+  // detaches the claw from the rail it hangs from
+  transform-origin: 49.4% 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

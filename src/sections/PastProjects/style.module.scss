@@ -1,0 +1,204 @@
+@use '../../styles/vars.scss' as vars;
+
+// metal gradient
+$metal: linear-gradient(90deg, #b8bbd3 0%, #8085a1 78.4%, #aaacbe 96.6%);
+$belt-dark: #3d3f46;
+
+// phones get their own layout (no top rail or claw, one big card at a time, stuff like that)
+$mobile: 600px;
+
+// em instead of rem
+.container {
+  font-size: max(min(1vw, 1.45vh), 7.5px);
+  font-size: max(min(1vw, 1.45svh), 7.5px);     // exclude mobile browser toolbars
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3em 0;
+  margin: 0 calc(-1 * #{vars.$side-padding});
+  overflow: hidden;
+
+  @media screen and (max-width: vars.$breakpoint-md) {
+    margin: 0 calc(-1 * #{vars.$side-padding-mobile});
+  }
+
+  @media screen and (max-width: $mobile) {
+    font-size: min(3.9vw, 2.1vh);
+    font-size: min(3.9vw, 2.1svh);
+  }
+}
+
+.topRail {
+  flex-shrink: 0;
+  height: 1.7em;
+  background: $metal;
+  position: relative;
+  z-index: 1; // sits over the top of the claw's rod so claw looks attached
+
+  @media screen and (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5em 0 3.2em;
+
+  @media screen and (max-width: $mobile) {
+    padding: 0 0 2.5em;
+  }
+}
+
+// placement/size only; the cursor following behavior in components/Claw
+.claw {
+  top: -0.3em;
+  width: 12.6em;
+  --claw-rest: 8em; // where it sits before the cursor moves (and on touch devices)
+
+  @media screen and (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.heading {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-londrina), sans-serif;
+  font-weight: 900;
+  font-size: 6.8em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: vars.$white;
+
+  @media screen and (max-width: $mobile) {
+    font-size: 3em;
+  }
+}
+
+// auto-scrolling carousel on desktop; a swipeable row on phones and for reduced-motion users
+$manual-scroll: '(prefers-reduced-motion: reduce), screen and (max-width: #{$mobile})';
+
+.viewport {
+  padding-top: 3em;
+  overflow: hidden;
+
+  @media #{$manual-scroll} {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;              // hide scrollbar (firefox)
+
+    &::-webkit-scrollbar {
+      display: none;                    // hide scrollbar (chrome/safari)
+    }
+  }
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll var(--duration, 36s) linear infinite;
+
+  // keeps moving on hover and while a project's modal is open
+  &:has(:focus-visible) {
+    animation-play-state: paused;
+  }
+
+  @media #{$manual-scroll} {
+    animation: none;
+    padding-right: 2.7em;         // matching space after the last card, helps snap to center
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--shift, -50%));
+  }
+}
+
+// spacing uses padding instead of flex gap so both copies are exactly the same width (keeps the loop seamless)
+.item {
+  flex: 0 0 auto;
+  padding-left: 2.7em;
+
+  @media #{$manual-scroll} {
+    scroll-snap-align: center;
+  }
+}
+
+.copy {
+  @media #{$manual-scroll} {
+    display: none;
+  }
+}
+
+.belt {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.beltSurface {
+  height: 5.6em;
+  background-color: $belt-dark;
+
+  @media screen and (max-width: $mobile) {
+    height: 4em;
+  }
+}
+
+.bottomRail {
+  height: 3.25em;
+  background: $metal;
+
+  @media screen and (max-width: $mobile) {
+    height: 2.2em;
+  }
+}
+
+.endCap {
+  position: absolute;
+  bottom: 0;
+  left: -6em;
+  box-sizing: border-box;
+  width: 23.2em;
+  height: 6.3em;
+  border: 0.4em solid $belt-dark;
+  border-radius: 999px;
+  background: $metal;
+
+  @media screen and (max-width: $mobile) {
+    left: -8em;
+  }
+}
+
+.screw {
+  position: absolute;
+  top: 50%;
+  right: 3.1em;
+  width: 2.6em;
+  height: 2.6em;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: #bdc0d4;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    width: 0.3em;
+    height: 50%;
+    transform: translateX(-50%);
+    border-radius: 0.2em;
+    background-color: #5e606f;
+  }
+}
