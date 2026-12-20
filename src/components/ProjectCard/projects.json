@@ -1,0 +1,55 @@
+[
+  {
+    "id": "project-1",
+    "name": "Title",
+    "track": "Track Name",
+    "members": ["First Last", "First Last", "First Last", "First Last"],
+    "devpost": "https://devpost.com/software/",
+    "images": [
+      "/assets/hackathon1.png",
+      "/assets/hackathon2.png",
+      "/assets/hackathon3.png",
+      "/assets/hackathon4.png"
+    ],
+    "placement": "1st Place"
+  },
+  {
+    "id": "project-2",
+    "name": "Title",
+    "track": "Track Name",
+    "members": ["First Last", "First Last", "First Last", "First Last"],
+    "devpost": "https://devpost.com/software/",
+    "images": [
+      "/assets/hackathon2.png",
+      "/assets/hackathon1.png",
+      "/assets/hackathon3.png",
+      "/assets/hackathon4.png"
+    ]
+  },
+  {
+    "id": "project-3",
+    "name": "Title",
+    "track": "Track Name",
+    "members": ["First Last", "First Last", "First Last", "First Last"],
+    "devpost": "https://devpost.com/software/",
+    "images": [
+      "/assets/hackathon3.png",
+      "/assets/hackathon1.png",
+      "/assets/hackathon2.png",
+      "/assets/hackathon4.png"
+    ]
+  },
+  {
+    "id": "project-4",
+    "name": "Title",
+    "track": "Track Name",
+    "members": ["First Last", "First Last", "First Last", "First Last"],
+    "devpost": "https://devpost.com/software/",
+    "images": [
+      "/assets/hackathon4.png",
+      "/assets/hackathon1.png",
+      "/assets/hackathon2.png",
+      "/assets/hackathon3.png"
+    ]
+  }
+]
