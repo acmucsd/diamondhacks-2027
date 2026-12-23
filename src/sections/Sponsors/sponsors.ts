@@ -18,6 +18,7 @@ export const BRONZE_SPONSORS: Sponsor[] = [
     logo: 'lovable.svg',
     link: 'https://lovable.dev/',
   },
+  /*
   {
     name: 'OpenAI',
     logo: 'openai.svg',
@@ -27,7 +28,7 @@ export const BRONZE_SPONSORS: Sponsor[] = [
     name: 'Claude',
     logo: 'claude.svg',
     link: 'https://claude.com/',
-  },
+  },*/
   {
     name: 'Fetch.ai',
     logo: 'fetchai.svg',
